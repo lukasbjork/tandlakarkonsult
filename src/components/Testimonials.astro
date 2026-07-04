@@ -1,0 +1,54 @@
+---
+/**
+ * Omdömen — platshållarcitat tills riktiga referenser finns.
+ * [ÄNDRA: riktiga referenser — byt citat, namn och roller nedan]
+ */
+const testimonials = [
+  {
+    quote:
+      'Vi stod plötsligt utan tandläkare mitt i terminen. Inom två veckor var vikariatet igång och patienterna märkte knappt av övergången.',
+    name: '[ÄNDRA: namn]',
+    role: '[ÄNDRA: roll, t.ex. Klinikchef, folktandvården]',
+  },
+  {
+    quote:
+      'Genomgången av våra patientflöden betalade sig redan första kvartalet. Konkreta råd, inga konsultfloskler.',
+    name: '[ÄNDRA: namn]',
+    role: '[ÄNDRA: roll, t.ex. Verksamhetschef, privat klinik]',
+  },
+  {
+    quote:
+      'Handledningen gav vår nyutexaminerade kollega en trygghet som annars hade tagit år att bygga upp. Rekommenderas varmt.',
+    name: '[ÄNDRA: namn]',
+    role: '[ÄNDRA: roll, t.ex. Klinikägare]',
+  },
+];
+---
+
+<section class="mx-auto max-w-content px-5 py-16 sm:px-8 md:py-24" aria-labelledby="omdomen-rubrik">
+  <p class="reveal text-xs font-semibold tracking-[0.16em] text-koppar-dark uppercase">Omdömen</p>
+  <h2 id="omdomen-rubrik" class="reveal mt-3 max-w-xl text-3xl font-semibold sm:text-4xl">
+    Det här säger klinikerna
+  </h2>
+
+  <div class="mt-10 grid gap-6 md:grid-cols-3">
+    {testimonials.map((t, i) => (
+      <figure
+        class="reveal flex flex-col rounded-2xl border border-petrol/8 bg-porslin/60 p-7"
+        style={`--reveal-delay: ${i * 0.12}s`}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 28" width="40" height="28" fill="none" aria-hidden="true">
+          <path d="M4 24C4 12 10 5 18 4c-5 4-6 8-5 11 3 0 5 2.5 5 5.5S15.5 26 12 26c-4 0-8-1-8-2Z" fill="#b87941" fill-opacity="0.85" />
+          <path d="M24 24c0-12 6-19 14-20-5 4-6 8-5 11 3 0 5 2.5 5 5.5S35.5 26 32 26c-4 0-8-1-8-2Z" fill="#b87941" fill-opacity="0.45" />
+        </svg>
+        <blockquote class="mt-4 grow">
+          <p class="font-display text-lg leading-relaxed text-ink">{t.quote}</p>
+        </blockquote>
+        <figcaption class="mt-5 border-t border-petrol/10 pt-4 text-sm">
+          <span class="block font-semibold text-petrol">{t.name}</span>
+          <span class="text-dis">{t.role}</span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>

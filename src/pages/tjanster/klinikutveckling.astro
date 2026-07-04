@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedServices from '../../components/RelatedServices.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { getService } from '../../data/services';
+
+const service = getService('klinikutveckling');
+
+const benefits = [
+  'Genomlysning av patientflöden, tidbok och kallelserutiner',
+  'Konkreta åtgärder — prioriterade efter effekt och genomförbarhet',
+  'Bättre lönsamhet utan att kvalitet eller arbetsmiljö offras',
+  'Stöd i kvalitetsarbete och journalgranskning',
+  'Rådgivning från någon som själv drivit kliniskt arbete',
+  'Uppföljning tills förändringarna sitter i vardagen',
+];
+
+const faqItems = [
+  {
+    q: 'Hur går en klinikgenomlysning till?',
+    a: 'Vi börjar med ett platsbesök där vi följer klinikens vardag: tidbok, patientflöden, roller och rutiner. Därefter analyserar vi nyckeltal och lämnar en prioriterad åtgärdslista med förväntad effekt för varje punkt. Allt presenteras för ledningen i klartext.',
+  },
+  {
+    q: 'Hur lång tid tar ett klinikutvecklingsuppdrag?',
+    a: 'En genomlysning med åtgärdsplan tar normalt två till fyra veckor. Väljer ni fortsatt stöd i genomförandet löper uppdraget ofta tre till sex månader med regelbundna avstämningar.',
+  },
+  {
+    q: 'Vilka kliniker har nytta av verksamhetsrådgivning?',
+    a: 'Både kliniker som går bra och vill växa, och kliniker som brottas med köer, stress eller svag lönsamhet. Gemensamt är att små justeringar i flöden och arbetsfördelning ofta ger stor effekt.',
+  },
+  {
+    q: 'Ersätter ni vår klinikchef?',
+    a: 'Nej — vi arbetar på uppdrag av och tillsammans med klinikens ledning. Målet är att ge er beslutsunderlag, verktyg och arbetssätt som lever kvar långt efter att uppdraget är avslutat.',
+  },
+];
+---
+
+<BaseLayout title={service.metaTitle} description={service.metaDescription}>
+  <Breadcrumbs
+    items={[
+      { name: 'Hem', href: '/' },
+      { name: 'Tjänster', href: '/tjanster/' },
+      { name: 'Klinikutveckling' },
+    ]}
+  />
+
+  <PageHeader
+    eyebrow="Tjänst"
+    title={service.h1}
+    lead="Få ut mer av kliniken ni redan har. Vi hjälper er att se verksamheten med nya ögon — och omsätta insikterna i effektivare flöden, bättre ekonomi och ett team som håller över tid."
+  />
+
+  <section class="mx-auto max-w-content px-5 pt-4 pb-14 sm:px-8">
+    <div class="reveal max-w-3xl space-y-5 leading-relaxed">
+      <h2 class="text-2xl font-semibold sm:text-3xl">Klinikutveckling för tandvård — av någon som varit där</h2>
+      <p>
+        De flesta kliniker har mer potential än de använder. Tidböcker med luft som ingen
+        hinner analysera, återbud som inte fylls, behandlingar som fördelas fel mellan
+        tandläkare, tandhygienist och tandsköterska. Var för sig är det små läckor — tillsammans
+        avgör de skillnaden mellan en klinik som går runt och en som går bra.
+      </p>
+      <p>
+        Vår klinikutveckling bygger på klinisk verklighet, inte teoretiska modeller. Som
+        legitimerad tandläkare med erfarenhet från både folktandvård och privat tandvård vet
+        vi hur en behandlingsdag faktiskt ser ut, var flaskhalsarna brukar sitta och vilka
+        förändringar som accepteras av ett kliniskt team — och vilka som stannar på papperet.
+      </p>
+      <p>
+        Uppdragen anpassas efter klinikens läge: en avgränsad genomlysning med åtgärdsplan,
+        stöd till en ny klinikchef, förberedelser inför expansion eller ett längre
+        förändringsarbete där vi följer teamet tills de nya arbetssätten sitter.
+      </p>
+    </div>
+
+    <div class="reveal mt-12 max-w-3xl rounded-3xl bg-porslin/70 p-7 sm:p-9">
+      <h2 class="text-2xl font-semibold">Det här får din klinik</h2>
+      <ul class="mt-5 grid gap-3.5 sm:grid-cols-2">
+        {benefits.map((benefit) => (
+          <li class="flex items-start gap-2.5 leading-snug">
+            <Icon name="check" size={19} class="mt-0.5 shrink-0 text-koppar-dark" />
+            {benefit}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="reveal mt-12 max-w-3xl space-y-5 leading-relaxed">
+      <h2 class="text-2xl font-semibold sm:text-3xl">Från analys till bestående förändring</h2>
+      <p>
+        En rapport förändrar ingenting av sig själv. Därför avslutas varje analys med en
+        prioriterad handlingsplan — och om ni vill, fortsatt stöd i genomförandet. Vi hjälper
+        er att införa förändringarna i rätt ordning, följa upp med mätbara nyckeltal och
+        justera längs vägen. Behöver teamet ny kunskap kompletterar vi
+        gärna med <a href="/tjanster/utbildning-tandvard/" class="font-medium text-koppar-dark underline underline-offset-4 hover:text-petrol">utbildning för hela tandvårdsteamet</a>, och
+        behöver kliniken avlastning under
+        förändringsarbetet finns <a href="/tjanster/bemanning-tandlakare/" class="font-medium text-koppar-dark underline underline-offset-4 hover:text-petrol">bemanning av tandläkare</a> som stöd.
+      </p>
+    </div>
+  </section>
+
+  <Faq heading="Frågor om klinikutveckling" items={faqItems} />
+
+  <RelatedServices slugs={service.related} />
+
+  <CtaSection
+    heading="Vill du se klinikens potential?"
+    text="Boka en kostnadsfri konsultation så berättar vi hur en genomlysning skulle se ut för just er klinik — och vad den brukar ge."
+  />
+</BaseLayout>

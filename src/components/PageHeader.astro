@@ -1,0 +1,25 @@
+---
+/**
+ * Sidhuvud för undersidor: överrad i koppar, H1 och ingress.
+ */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+}
+
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<header class="mx-auto max-w-content px-5 pt-10 pb-4 sm:px-8 md:pt-14">
+  <div class="max-w-3xl">
+    {eyebrow && (
+      <p class="text-xs font-semibold tracking-[0.16em] text-koppar-dark uppercase">{eyebrow}</p>
+    )}
+    <h1 class="mt-3 text-4xl leading-tight font-semibold sm:text-5xl">{title}</h1>
+    {lead && <p class="mt-5 text-lg leading-relaxed text-dis sm:text-xl">{lead}</p>}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 12" width="96" height="12" fill="none" aria-hidden="true" class="mt-6">
+      <path d="M2 10c30-10 62-10 92 0" stroke="#b87941" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  </div>
+</header>

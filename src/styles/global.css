@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+
+/*
+  Design-tokens för Tandläkar Konsult.
+  Byt färger/typsnitt här — alla utility-klasser (bg-petrol, text-koppar-dark …)
+  genereras automatiskt från dessa variabler.
+*/
+@theme {
+  /* Palett */
+  --color-emalj: #faf7f2; /* benvit bas */
+  --color-porslin: #efe9de; /* sekundära ytor */
+  --color-petrol: #0f3d46; /* primär */
+  --color-petrol-dark: #0a2c33; /* hover, footer */
+  --color-koppar: #b87941; /* varm accent — detaljer/grafik */
+  --color-koppar-dark: #8a5526; /* accent i text/länkar (AA på ljus bas) */
+  --color-ink: #1e2e33; /* brödtext */
+  --color-dis: #48605f; /* sekundär text */
+
+  /* Typografi */
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+
+  /* Layout — ger utility-klassen max-w-content */
+  --container-content: 71.875rem; /* 1150 px maxbredd för innehåll */
+
+  /* Skuggor — mjuka, petrol-tonade */
+  --shadow-lyft: 0 1px 2px rgb(15 61 70 / 0.06), 0 8px 24px rgb(15 61 70 / 0.08);
+  --shadow-lyft-lg: 0 2px 4px rgb(15 61 70 / 0.06), 0 16px 40px rgb(15 61 70 / 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-emalj);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 72;
+    color: var(--color-petrol);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-koppar);
+    color: #fff;
+  }
+
+  /* Synliga fokusmarkeringar (WCAG 2.1 AA) */
+  :focus-visible {
+    outline: 3px solid var(--color-koppar-dark);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Skip-länk: synlig endast vid tangentbordsfokus */
+  .skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-petrol);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    transform: translateY(-200%);
+    transition: transform 0.15s ease;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  /* Scroll-animationer — körs endast utan reduced motion och när JS är aktivt
+     (html.js sätts i BaseLayout så att inget döljs utan JavaScript) */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(1.25rem);
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+      transition-delay: var(--reveal-delay, 0s);
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

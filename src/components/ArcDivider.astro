@@ -1,0 +1,38 @@
+---
+/**
+ * Tunn välvd sektionsavdelare ur Emaljbåge-motivet: en mjuk petrolbåge
+ * med en kortare kopparbåge som följer den. Dekorativ.
+ */
+interface Props {
+  class?: string;
+  /** Spegla bågen vertikalt (välvd nedåt i stället för uppåt) */
+  flip?: boolean;
+}
+const { class: className, flip = false } = Astro.props;
+---
+
+<div class={`overflow-hidden ${className ?? ''}`} aria-hidden="true">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 1440 56"
+    width="1440"
+    height="56"
+    fill="none"
+    preserveAspectRatio="none"
+    class={`block h-10 w-full sm:h-14 ${flip ? 'rotate-180' : ''}`}
+  >
+    <path
+      d="M0 48C360 8 1080 8 1440 48"
+      stroke="#0f3d46"
+      stroke-opacity="0.16"
+      stroke-width="1.5"
+    />
+    <path
+      d="M480 22c160-12 320-12 480 0"
+      stroke="#b87941"
+      stroke-opacity="0.55"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    />
+  </svg>
+</div>

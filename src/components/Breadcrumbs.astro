@@ -1,0 +1,48 @@
+---
+/**
+ * Synliga brödsmulor + BreadcrumbList-schema (JSON-LD).
+ * Sista posten är den aktuella sidan och länkas inte.
+ */
+export interface Crumb {
+  name: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((crumb, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: crumb.name,
+    ...(crumb.href ? { item: new URL(crumb.href, Astro.site).href } : {}),
+  })),
+};
+---
+
+<nav aria-label="Brödsmulor" class="mx-auto max-w-content px-5 pt-6 sm:px-8">
+  <ol class="flex flex-wrap items-center gap-1.5 text-sm text-dis">
+    {items.map((crumb, i) => (
+      <li class="flex items-center gap-1.5">
+        {i > 0 && (
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true" class="text-koppar">
+            <path d="M4 2.5 8 6l-4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        )}
+        {crumb.href ? (
+          <a href={crumb.href} class="transition hover:text-petrol hover:underline">{crumb.name}</a>
+        ) : (
+          <span aria-current="page" class="font-medium text-petrol">{crumb.name}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+
+/**
+ * FAQ-accordion byggd på <details>/<summary> — fungerar utan JavaScript och
+ * är tillgänglig som standard. `name`-attributet gör att endast en fråga
+ * är öppen åt gången. Skriver även ut FAQPage-schema (JSON-LD).
+ */
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  items: FaqItem[];
+  heading?: string;
+  lead?: string;
+  /** Skriv ut FAQPage-JSON-LD (en per sida) */
+  withSchema?: boolean;
+}
+
+const { items, heading = 'Vanliga frågor', lead, withSchema = true } = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<section class="mx-auto max-w-content px-5 py-16 sm:px-8 md:py-24" aria-labelledby="faq-rubrik">
+  <div class="mx-auto max-w-3xl">
+    <h2 id="faq-rubrik" class="reveal text-3xl font-semibold sm:text-4xl">{heading}</h2>
+    {lead && <p class="reveal mt-4 text-lg leading-relaxed text-dis">{lead}</p>}
+
+    <div class="mt-8 space-y-3">
+      {items.map((item) => (
+        <details name="faq" class="group reveal rounded-2xl border border-petrol/10 bg-white shadow-lyft open:border-koppar/40">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-medium text-petrol [&::-webkit-details-marker]:hidden">
+            <span class="font-display text-lg">{item.q}</span>
+            <Icon name="chevron" size={20} class="shrink-0 text-koppar-dark transition-transform duration-300 group-open:rotate-180" />
+          </summary>
+          <p class="px-6 pb-6 leading-relaxed text-dis">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+{withSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}

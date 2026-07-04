@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import EnamelArc from '../components/EnamelArc.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { SITE } from '../data/site';
+
+const title = 'Om oss – tandläkaren bakom Tandläkar Konsult';
+const description =
+  'Lär känna tandläkaren bakom Tandläkar Konsult: svensk legitimation, bred klinisk bakgrund och ett arbetssätt byggt på kvalitet, tydlighet och långsiktighet.';
+
+const values = [
+  {
+    title: 'Kvalitet före volym',
+    text: 'Vi tar hellre färre uppdrag och gör dem ordentligt. Varje klinik får full uppmärksamhet, från första samtal till avslutad överlämning.',
+  },
+  {
+    title: 'Tydlighet i allt',
+    text: 'Raka besked om vad vi kan hjälpa till med — och vad vi inte kan. Offerter med fast pris, avstämningar utan förskönande omskrivningar.',
+  },
+  {
+    title: 'Klinikens vardag i centrum',
+    text: 'Råd och insatser ska fungera på riktigt, i ett fullbokat schema med verkliga patienter. Annars är de inte mycket värda.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={[{ name: 'Hem', href: '/' }, { name: 'Om oss' }]} />
+
+  <PageHeader
+    eyebrow="Om oss"
+    title="En tandläkare som valt att göra skillnad på fler kliniker än en"
+    lead="Tandläkar Konsult drivs av en legitimerad tandläkare med bred klinisk erfarenhet — och en övertygelse om att svensk tandvård blir bättre när kunskap får röra sig mellan kliniker."
+  />
+
+  <section class="mx-auto max-w-content px-5 pt-4 pb-14 sm:px-8">
+    <div class="grid items-start gap-10 md:grid-cols-[1.2fr_0.8fr]">
+      <div class="reveal max-w-3xl space-y-5 leading-relaxed">
+        <h2 class="text-2xl font-semibold sm:text-3xl">Berättelsen bakom företaget</h2>
+        <p>
+          Tandläkar Konsult grundades av {SITE.founder}, legitimerad tandläkare med
+          [ÄNDRA: X] års erfarenhet från både folktandvård och privat tandvård.
+          [ÄNDRA: kort beskrivning av klinisk bakgrund — t.ex. år inom folktandvården,
+          klinikansvar, särskilda behandlingsområden.]
+        </p>
+        <p>
+          Idén till företaget växte fram ur en återkommande observation: klinikernas
+          största utmaningar handlade sällan om odontologi, utan om bemanning som inte
+          gick ihop, nya kollegor som lämnades ensamma och verksamheter som aldrig fick
+          tid att utvecklas. Samtidigt fanns kunskapen ofta redan i branschen — den nådde
+          bara inte fram till klinikerna som behövde den.
+        </p>
+        <p>
+          [ÄNDRA: ev. vidareutbildningar, specialistkompetens, kurser, förtroendeuppdrag
+          eller medlemskap som stärker trovärdigheten — t.ex. handledarutbildning,
+          ledarskapsutbildning eller ämnesspecifika certifieringar.]
+        </p>
+        <p>
+          Idag hjälper Tandläkar Konsult folktandvård, privata kliniker och kedjor i hela
+          Sverige, med bas i {SITE.city}. Uppdragen spänner från korta vikariat som
+          vikarierande tandläkare till fleråriga samarbeten kring klinikutveckling,
+          handledning och utbildning.
+        </p>
+
+        <h2 class="pt-4 text-2xl font-semibold sm:text-3xl">Så arbetar vi</h2>
+        <p>
+          Varje uppdrag börjar med att lyssna. Innan vi föreslår något vill vi förstå
+          klinikens patientunderlag, team och ekonomi — och vad ni själva redan prövat.
+          Därefter får ni en konkret plan med tydligt pris, och under uppdraget stämmer vi
+          av regelbundet så att ingenting hamnar mellan stolarna. När uppdraget avslutas
+          lämnar vi alltid över dokumentation och rekommendationer, så att värdet stannar
+          hos er.
+        </p>
+      </div>
+
+      <div class="reveal hidden justify-center md:flex" style="--reveal-delay: 0.15s">
+        <EnamelArc class="h-auto w-full max-w-sm opacity-90" />
+      </div>
+    </div>
+
+    <div class="mt-14">
+      <h2 class="reveal text-2xl font-semibold sm:text-3xl">Våra värderingar</h2>
+      <div class="mt-7 grid gap-6 md:grid-cols-3">
+        {values.map((value, i) => (
+          <div class="reveal rounded-2xl border border-petrol/8 bg-white p-7 shadow-lyft" style={`--reveal-delay: ${i * 0.1}s`}>
+            <Icon name="check" size={22} class="text-koppar-dark" />
+            <h3 class="mt-3 font-display text-lg font-semibold">{value.title}</h3>
+            <p class="mt-2 text-[0.95rem] leading-relaxed text-dis">{value.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="reveal mt-14 max-w-3xl rounded-3xl bg-porslin/70 p-7 sm:p-9">
+      <h2 class="text-2xl font-semibold">Legitimation och trygghet</h2>
+      <ul class="mt-5 space-y-3.5">
+        <li class="flex items-start gap-2.5 leading-snug">
+          <Icon name="check" size={19} class="mt-0.5 shrink-0 text-koppar-dark" />
+          Svensk tandläkarlegitimation utfärdad av Socialstyrelsen
+        </li>
+        <li class="flex items-start gap-2.5 leading-snug">
+          <Icon name="check" size={19} class="mt-0.5 shrink-0 text-koppar-dark" />
+          Patientförsäkring och ansvarsförsäkring i alla uppdrag
+        </li>
+        <li class="flex items-start gap-2.5 leading-snug">
+          <Icon name="check" size={19} class="mt-0.5 shrink-0 text-koppar-dark" />
+          F-skatt och registrerat aktiebolag — org.nr {SITE.orgNr}
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaSection
+    heading="Vill du veta mer om hur vi arbetar?"
+    text="Boka ett kostnadsfritt samtal så berättar vi hur ett samarbete brukar se ut — och lyssnar på vad din klinik behöver."
+  />
+</BaseLayout>

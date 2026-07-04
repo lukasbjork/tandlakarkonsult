@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, FORM_IS_PLACEHOLDER } from '../data/site';
+
+const title = 'Kontakt – boka kostnadsfri konsultation';
+const description =
+  'Kontakta Tandläkar Konsult för bemanning, klinikutveckling, handledning eller utbildning. Ring, mejla eller använd formuläret – vi svarar inom en arbetsdag.';
+
+const inputClasses =
+  'w-full rounded-xl border border-petrol/20 bg-white px-4 py-3 text-ink placeholder:text-dis/60 transition focus:border-petrol';
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={[{ name: 'Hem', href: '/' }, { name: 'Kontakt' }]} />
+
+  <PageHeader
+    eyebrow="Kontakt"
+    title="Berätta vad din klinik behöver"
+    lead="Beskriv situationen med några rader så återkommer vi inom en arbetsdag med en ärlig bedömning — den första konsultationen är alltid kostnadsfri."
+  />
+
+  <section class="mx-auto max-w-content px-5 pt-4 pb-16 sm:px-8 md:pb-24">
+    <div class="grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
+      <!-- Kontaktvägar -->
+      <div class="reveal space-y-4">
+        <a
+          href={SITE.phoneHref}
+          class="flex items-start gap-4 rounded-2xl border border-petrol/8 bg-white p-6 shadow-lyft transition hover:-translate-y-0.5 hover:shadow-lyft-lg"
+        >
+          <Icon name="telefon" size={26} class="mt-0.5 shrink-0 text-koppar-dark" />
+          <span>
+            <span class="block font-display text-lg font-semibold text-petrol">Ring oss</span>
+            <span class="mt-1 block text-dis">{SITE.phone}</span>
+            <span class="mt-1 block text-sm text-dis/80">Vardagar 08–17 — akuta bemanningsbehov prioriteras</span>
+          </span>
+        </a>
+
+        <a
+          href={SITE.emailHref}
+          class="flex items-start gap-4 rounded-2xl border border-petrol/8 bg-white p-6 shadow-lyft transition hover:-translate-y-0.5 hover:shadow-lyft-lg"
+        >
+          <Icon name="mejl" size={26} class="mt-0.5 shrink-0 text-koppar-dark" />
+          <span>
+            <span class="block font-display text-lg font-semibold text-petrol">Mejla oss</span>
+            <span class="mt-1 block text-dis">{SITE.email}</span>
+            <span class="mt-1 block text-sm text-dis/80">Svar inom en arbetsdag</span>
+          </span>
+        </a>
+
+        <div class="flex items-start gap-4 rounded-2xl border border-petrol/8 bg-white p-6 shadow-lyft">
+          <Icon name="plats" size={26} class="mt-0.5 shrink-0 text-koppar-dark" />
+          <span>
+            <span class="block font-display text-lg font-semibold text-petrol">Verksamhetsort</span>
+            <span class="mt-1 block text-dis">{SITE.city}</span>
+            <span class="mt-1 block text-sm text-dis/80">Uppdrag i hela Sverige — rådgivning även digitalt</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Formulär -->
+      <div class="reveal rounded-3xl border border-petrol/8 bg-white p-7 shadow-lyft sm:p-9" style="--reveal-delay: 0.1s">
+        <h2 class="text-2xl font-semibold">Skicka en förfrågan</h2>
+
+        {FORM_IS_PLACEHOLDER && (
+          <p class="mt-4 rounded-xl bg-porslin px-4 py-3 text-sm text-koppar-dark">
+            <strong>Obs:</strong> Formuläret är inte aktiverat ännu. Koppla en formulärtjänst
+            (t.ex. Formspree) i <code>src/data/site.ts</code> — se README. Ring eller mejla
+            oss så länge.
+          </p>
+        )}
+
+        <form action={SITE.formEndpoint} method="POST" class="mt-6 grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="namn" class="mb-1.5 block text-sm font-semibold text-petrol">Namn *</label>
+            <input id="namn" name="namn" type="text" required autocomplete="name" class={inputClasses} />
+          </div>
+          <div>
+            <label for="epost" class="mb-1.5 block text-sm font-semibold text-petrol">E-post *</label>
+            <input id="epost" name="epost" type="email" required autocomplete="email" class={inputClasses} />
+          </div>
+          <div>
+            <label for="telefon" class="mb-1.5 block text-sm font-semibold text-petrol">Telefon</label>
+            <input id="telefon" name="telefon" type="tel" autocomplete="tel" class={inputClasses} />
+          </div>
+          <div>
+            <label for="klinik" class="mb-1.5 block text-sm font-semibold text-petrol">Klinik/verksamhet</label>
+            <input id="klinik" name="klinik" type="text" autocomplete="organization" class={inputClasses} />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="meddelande" class="mb-1.5 block text-sm font-semibold text-petrol">Meddelande *</label>
+            <textarea
+              id="meddelande"
+              name="meddelande"
+              rows="5"
+              required
+              placeholder="Beskriv kort ert behov — t.ex. period, omfattning och typ av uppdrag."
+              class={inputClasses}></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <button
+              type="submit"
+              class="w-full rounded-full bg-petrol px-7 py-3.5 font-semibold text-white shadow-lyft transition hover:bg-petrol-dark sm:w-auto"
+            >
+              Skicka förfrågan
+            </button>
+            <p class="mt-4 text-sm leading-relaxed text-dis">
+              När du skickar formuläret behandlar vi dina uppgifter för att kunna besvara din
+              förfrågan. Uppgifterna delas inte med tredje part och raderas när ärendet är
+              avslutat. Läs mer i
+              vår <a href="/integritetspolicy/" class="font-medium text-koppar-dark underline underline-offset-4 hover:text-petrol">integritetspolicy</a>.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,80 @@
+---
+/**
+ * Emaljbågen — sajtens signaturelement. Lagrade konturbågar inspirerade av
+ * tandkronans kuspkurvor, ritade som finlinjer i petrol med kopparaccent.
+ * Används i hero. Ren inline-SVG: inga externa anrop, skalar utan kvalitetstapp.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 520 460"
+  width="520"
+  height="460"
+  fill="none"
+  role="img"
+  aria-label="Abstrakt linjeillustration av lagrade emaljbågar i petrol och koppar"
+  class={className}
+>
+  <!-- Lagrade kuspkonturer, bakre lager ljusast -->
+  <g stroke="#0f3d46" stroke-linecap="round" fill="none">
+    <path
+      d="M18 428C60 300 120 218 200 210c62-6 96 42 150 40 58-2 96-58 152-136"
+      stroke-opacity="0.12"
+      stroke-width="1.5"
+    />
+    <path
+      d="M34 420C76 304 132 232 206 226c58-5 92 38 144 36 54-2 92-52 142-122"
+      stroke-opacity="0.2"
+      stroke-width="1.5"
+    />
+    <path
+      d="M52 412C92 310 144 246 212 242c54-3 88 34 138 32 50-2 86-46 132-108"
+      stroke-opacity="0.3"
+      stroke-width="1.6"
+    />
+    <path
+      d="M72 404C108 318 156 260 218 258c50-2 84 30 132 28 46-2 80-40 122-94"
+      stroke-opacity="0.45"
+      stroke-width="1.7"
+    />
+    <path
+      d="M94 396C126 326 168 274 224 274c46 0 80 26 126 24 42-2 74-34 112-80"
+      stroke-opacity="0.65"
+      stroke-width="1.8"
+    />
+    <path
+      d="M118 388c26-56 62-98 112-98 42 0 76 22 120 20 38-2 68-28 102-66"
+      stroke-opacity="0.9"
+      stroke-width="2"
+    />
+  </g>
+
+  <!-- Kopparbågen — den varma accenten -->
+  <path
+    d="M144 380c20-44 52-78 96-78 38 0 72 18 114 16 34-2 62-22 92-52"
+    stroke="#b87941"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    fill="none"
+  />
+
+  <!-- Kopparpunkter där bågarna landar -->
+  <g fill="#b87941">
+    <circle cx="144" cy="380" r="4" />
+    <circle cx="446" cy="266" r="4" />
+    <circle cx="18" cy="428" r="3" fill-opacity="0.5" />
+    <circle cx="520" cy="114" r="0" />
+  </g>
+
+  <!-- Diskreta petrolpunkter i övre högra fältet -->
+  <g fill="#0f3d46">
+    <circle cx="470" cy="96" r="2.5" fill-opacity="0.35" />
+    <circle cx="488" cy="132" r="2" fill-opacity="0.25" />
+    <circle cx="452" cy="150" r="1.5" fill-opacity="0.2" />
+  </g>
+</svg>

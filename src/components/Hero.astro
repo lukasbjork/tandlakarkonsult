@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import EnamelArc from './EnamelArc.astro';
+import { SITE } from '../data/site';
+---
+
+<section class="relative overflow-hidden" aria-labelledby="hero-rubrik">
+  <div class="mx-auto grid max-w-content items-center gap-10 px-5 pt-14 pb-10 sm:px-8 md:grid-cols-[1.15fr_0.85fr] md:pt-20 md:pb-16">
+    <div>
+      <p class="text-xs font-semibold tracking-[0.16em] text-koppar-dark uppercase">
+        Legitimerad tandläkare · Konsult inom tandvård
+      </p>
+      <h1 id="hero-rubrik" class="mt-4 text-4xl leading-[1.08] font-semibold sm:text-5xl lg:text-[3.4rem]">
+        Erfaren tandläkare som förstärker din klinik – precis när du behöver det
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-dis sm:text-xl">
+        Tandläkar Konsult hjälper folktandvård och privata kliniker med bemanning,
+        klinikutveckling, handledning och utbildning. Trygg patientvård från dag ett
+        — utan långa rekryteringsprocesser.
+      </p>
+      <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <a
+          href="/kontakt/"
+          class="rounded-full bg-petrol px-7 py-3.5 text-center font-semibold text-white shadow-lyft transition hover:bg-petrol-dark"
+        >
+          Boka kostnadsfri konsultation
+        </a>
+        <a
+          href={SITE.phoneHref}
+          class="flex items-center justify-center gap-2 rounded-full border border-petrol/20 px-7 py-3.5 font-semibold text-petrol transition hover:border-petrol/50 hover:bg-porslin/60"
+        >
+          <Icon name="telefon" size={19} class="text-koppar-dark" />
+          Ring {SITE.phone}
+        </a>
+      </div>
+      <p class="mt-6 flex items-center gap-2 text-sm text-dis">
+        <Icon name="check" size={16} class="shrink-0 text-koppar-dark" />
+        Kostnadsfri första konsultation — svar inom en arbetsdag
+      </p>
+    </div>
+
+    <!-- Emaljbågen: prioriterad hero-grafik, ingen lazy loading -->
+    <div class="hidden justify-center md:flex">
+      <EnamelArc class="h-auto w-full max-w-lg" />
+    </div>
+  </div>
+</section>

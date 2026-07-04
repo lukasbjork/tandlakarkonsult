@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedServices from '../../components/RelatedServices.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { getService } from '../../data/services';
+
+const service = getService('handledning-mentorskap');
+
+const benefits = [
+  'Strukturerat program med tydliga mål och delmål',
+  'Klinisk handledning vid stolen — inte bara samtal',
+  'Trygghet i diagnostik, terapiplanering och journalföring',
+  'Anpassat stöd för utlandsutbildade tandläkare',
+  'Avlastning för klinikens seniora tandläkare',
+  'Lägre risk att ny kompetens lämnar i förtid',
+];
+
+const faqItems = [
+  {
+    q: 'Vem passar handledningen för?',
+    a: 'Främst nyutexaminerade tandläkare under sina första år, utlandsutbildade tandläkare som är nya i svensk tandvård samt kollegor som vill utvecklas inom specifika behandlingsområden. Upplägget anpassas alltid efter individens behov.',
+  },
+  {
+    q: 'Hur ser ett handledningsupplägg ut?',
+    a: 'Vanligen en kombination av klinisk handledning på plats, falldiskussioner och regelbundna uppföljningssamtal. Vi sätter mål tillsammans med tandläkaren och klinikchefen, och rapporterar utvecklingen löpande.',
+  },
+  {
+    q: 'Kan handledning ske på distans?',
+    a: 'Delvis. Falldiskussioner, terapiplanering och uppföljning fungerar utmärkt digitalt, medan handledning vid stolen kräver närvaro på kliniken. De flesta uppdrag kombinerar båda.',
+  },
+  {
+    q: 'Varför anlita extern handledare i stället för en kollega på kliniken?',
+    a: 'Interna handledare gör ett viktigt jobb men har sällan avsatt tid, och det kan vara svårt att både vara kollega och bedömare. En extern mentor ger strukturerad återkoppling utan att klinikens produktion påverkas.',
+  },
+];
+---
+
+<BaseLayout title={service.metaTitle} description={service.metaDescription}>
+  <Breadcrumbs
+    items={[
+      { name: 'Hem', href: '/' },
+      { name: 'Tjänster', href: '/tjanster/' },
+      { name: 'Handledning & mentorskap' },
+    ]}
+  />
+
+  <PageHeader
+    eyebrow="Tjänst"
+    title={service.h1}
+    lead="De första åren formar en tandläkares hela yrkesliv. Med strukturerad handledning växer nya kollegor snabbare, behandlar tryggare — och stannar längre på kliniken."
+  />
+
+  <section class="mx-auto max-w-content px-5 pt-4 pb-14 sm:px-8">
+    <div class="reveal max-w-3xl space-y-5 leading-relaxed">
+      <h2 class="text-2xl font-semibold sm:text-3xl">Handledning av tandläkare — en investering som betalar sig</h2>
+      <p>
+        Att anställa en nyutexaminerad eller utlandsutbildad tandläkare är ofta det enda
+        realistiska sättet att växa i dagens arbetsmarknad. Men utan strukturerat stöd blir
+        starten tuff: osäker terapiplanering, långa behandlingstider, remisser som hade
+        kunnat hanteras på kliniken — och i värsta fall en kollega som säger upp sig inom
+        ett år. Då börjar rekryteringen om från noll.
+      </p>
+      <p>
+        Vårt mentorskap ger den nya tandläkaren en erfaren kollega att luta sig mot. Vi
+        handleder vid stolen, går igenom fall tillsammans, tränar diagnostik och
+        journalföring och bygger stegvis upp den kliniska självständigheten. För
+        utlandsutbildade tandläkare lägger vi särskild vikt vid svensk vårdkultur,
+        dokumentationskrav och det svenska tandvårdsstödet.
+      </p>
+      <p>
+        Kliniken får samtidigt avlastning: era seniora tandläkare kan fokusera på sina
+        patienter i stället för att handleda mellan behandlingarna, och klinikchefen får
+        regelbundna avstämningar om hur utvecklingen går.
+      </p>
+    </div>
+
+    <div class="reveal mt-12 max-w-3xl rounded-3xl bg-porslin/70 p-7 sm:p-9">
+      <h2 class="text-2xl font-semibold">Det här får din klinik</h2>
+      <ul class="mt-5 grid gap-3.5 sm:grid-cols-2">
+        {benefits.map((benefit) => (
+          <li class="flex items-start gap-2.5 leading-snug">
+            <Icon name="check" size={19} class="mt-0.5 shrink-0 text-koppar-dark" />
+            {benefit}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="reveal mt-12 max-w-3xl space-y-5 leading-relaxed">
+      <h2 class="text-2xl font-semibold sm:text-3xl">Ett upplägg som följer individen</h2>
+      <p>
+        Ingen handledning ser likadan ut. Vi börjar med en kartläggning av tandläkarens
+        styrkor och utvecklingsområden, sätter konkreta mål tillsammans med kliniken och
+        bestämmer takt och form: allt från intensivt stöd de första månaderna till
+        återkommande mentorskap under ett par år. Kombinera
+        gärna med <a href="/tjanster/utbildning-tandvard/" class="font-medium text-koppar-dark underline underline-offset-4 hover:text-petrol">utbildning för hela teamet</a> när
+        flera medarbetare behöver samma kunskapslyft,
+        eller med <a href="/tjanster/bemanning-tandlakare/" class="font-medium text-koppar-dark underline underline-offset-4 hover:text-petrol">bemanning</a> om
+        kliniken behöver klinisk förstärkning under upplärningstiden.
+      </p>
+    </div>
+  </section>
+
+  <Faq heading="Frågor om handledning" items={faqItems} />
+
+  <RelatedServices slugs={service.related} />
+
+  <CtaSection
+    heading="Har ni en kollega som behöver stöd?"
+    text="Berätta om situationen så föreslår vi ett handledningsupplägg med tydliga mål — kostnadsfritt och utan förpliktelser."
+  />
+</BaseLayout>

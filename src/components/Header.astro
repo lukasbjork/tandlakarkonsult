@@ -1,0 +1,136 @@
+---
+import Icon from './Icon.astro';
+import { SERVICES, serviceUrl } from '../data/services';
+
+const navLinks = [
+  { href: '/tjanster/', label: 'Tjänster' },
+  { href: '/om-oss/', label: 'Om oss' },
+  { href: '/kontakt/', label: 'Kontakt' },
+];
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header class="sticky top-0 z-50 border-b border-petrol/10 bg-emalj/90 backdrop-blur-md">
+  <div class="mx-auto flex h-18 max-w-content items-center justify-between px-5 sm:px-8">
+    <!-- Textbaserad logotyp med bågmärke -->
+    <a href="/" class="group flex items-center gap-2.5" aria-label="Tandläkar Konsult – till startsidan">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 36 36"
+        width="36"
+        height="36"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M4 26a14 14 0 0 1 28 0" stroke="#0f3d46" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M10 26a8 8 0 0 1 16 0" stroke="#0f3d46" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+        <circle cx="18" cy="24.5" r="2.6" fill="#b87941" />
+      </svg>
+      <span class="font-display text-xl leading-tight font-semibold tracking-tight text-petrol">
+        Tandläkar<span class="text-koppar-dark"> Konsult</span>
+      </span>
+    </a>
+
+    <!-- Desktopnavigation -->
+    <nav aria-label="Huvudmeny" class="hidden items-center gap-8 md:flex">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class:list={[
+            'relative py-1 text-[0.95rem] font-medium transition-colors',
+            isActive(link.href)
+              ? 'text-petrol after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-koppar'
+              : 'text-dis hover:text-petrol',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/kontakt/"
+        class="rounded-full bg-petrol px-5 py-2.5 text-[0.95rem] font-semibold text-white shadow-lyft transition hover:bg-petrol-dark"
+      >
+        Boka konsultation
+      </a>
+    </nav>
+
+    <!-- Mobilmenyknapp -->
+    <button
+      id="menyknapp"
+      type="button"
+      class="flex h-11 w-11 items-center justify-center rounded-lg text-petrol md:hidden"
+      aria-expanded="false"
+      aria-controls="mobilmeny"
+    >
+      <span class="sr-only">Öppna menyn</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path class="menyikon-oppna" d="M4 7h16M4 12h16M4 17h16" />
+        <path class="menyikon-stang hidden" d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobilmeny -->
+  <div id="mobilmeny" class="hidden border-t border-petrol/10 bg-emalj md:hidden" hidden>
+    <nav aria-label="Mobilmeny" class="mx-auto max-w-content px-5 pt-4 pb-8 sm:px-8">
+      <p class="pb-2 text-xs font-semibold tracking-[0.14em] text-koppar-dark uppercase">Tjänster</p>
+      <ul class="border-b border-petrol/10 pb-4">
+        {SERVICES.map((service) => (
+          <li>
+            <a href={serviceUrl(service.slug)} class="block rounded-lg px-2 py-2.5 font-medium text-ink hover:bg-porslin">
+              {service.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/tjanster/" class="mt-1 flex items-center gap-2 rounded-lg px-2 py-2.5 font-semibold text-petrol hover:bg-porslin">
+            Alla tjänster <Icon name="pil" size={17} />
+          </a>
+        </li>
+      </ul>
+      <ul class="pt-3">
+        <li><a href="/om-oss/" class="block rounded-lg px-2 py-2.5 font-medium text-ink hover:bg-porslin">Om oss</a></li>
+        <li><a href="/kontakt/" class="block rounded-lg px-2 py-2.5 font-medium text-ink hover:bg-porslin">Kontakt</a></li>
+      </ul>
+      <a
+        href="/kontakt/"
+        class="mt-4 block rounded-full bg-petrol px-5 py-3 text-center font-semibold text-white shadow-lyft transition hover:bg-petrol-dark"
+      >
+        Boka kostnadsfri konsultation
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const knapp = document.getElementById('menyknapp');
+  const meny = document.getElementById('mobilmeny');
+
+  function setMenyOppen(oppen: boolean) {
+    if (!knapp || !meny) return;
+    knapp.setAttribute('aria-expanded', String(oppen));
+    meny.classList.toggle('hidden', !oppen);
+    if (oppen) meny.removeAttribute('hidden');
+    else meny.setAttribute('hidden', '');
+    knapp.querySelector('.menyikon-oppna')?.classList.toggle('hidden', oppen);
+    knapp.querySelector('.menyikon-stang')?.classList.toggle('hidden', !oppen);
+    const label = knapp.querySelector('.sr-only');
+    if (label) label.textContent = oppen ? 'Stäng menyn' : 'Öppna menyn';
+  }
+
+  knapp?.addEventListener('click', () => {
+    setMenyOppen(knapp.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenyOppen(false);
+  });
+
+  meny?.querySelectorAll('a').forEach((lank) => {
+    lank.addEventListener('click', () => setMenyOppen(false));
+  });
+</script>

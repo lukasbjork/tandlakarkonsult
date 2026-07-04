@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedServices from '../../components/RelatedServices.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { getService } from '../../data/services';
+
+const service = getService('utbildning-tandvard');
+
+const benefits = [
+  'Skräddarsytt innehåll utifrån klinikens behov',
+  'Evidensbaserat och praktiknära — direkt användbart',
+  'Hela teamet lyfts: tandläkare, hygienister och sköterskor',
+  'Föreläsningar, workshops eller återkommande utbildningsserier',
+  'På plats hos er eller digitalt — även kvällstid',
+  'Dokumentation och material som teamet behåller',
+];
+
+const faqItems = [
+  {
+    q: 'Vilka ämnen utbildar ni inom?',
+    a: 'Bland annat diagnostik och terapiplanering, journalföring och dokumentationskrav, patientbemötande och kommunikation, teamtandvård och arbetsfördelning samt kvalitets- och hygienrutiner. Innehållet skräddarsys alltid — [ÄNDRA: ev. specialistkompetens och spetsämnen].',
+  },
+  {
+    q: 'Hur långa är utbildningarna?',
+    a: 'Allt från en föreläsning på ett par timmar i samband med ett klinikmöte till heldagsworkshops och utbildningsserier som löper över en termin. Formatet väljs utifrån mål och budget.',
+  },
+  {
+    q: 'Kan utbildningen hållas digitalt?',
+    a: 'Ja. Föreläsningar och falldiskussioner fungerar mycket bra digitalt, vilket passar kliniker med flera enheter eller begränsad restid. Praktiska moment gör vi på plats hos er.',
+  },
+  {
+    q: 'Utbildar ni hela kedjor och större organisationer?',
+    a: 'Ja. Vi håller utbildningar för allt från enskilda kliniker till kedjor och folktandvårdsorganisationer med många enheter, och anpassar innehållet efter organisationens riktlinjer.',
+  },
+];
+---
+
+<BaseLayout title={service.metaTitle} description={service.metaDescription}>
+  <Breadcrumbs
+    items={[
+      { name: 'Hem', href: '/' },
+      { name: 'Tjänster', href: '/tjanster/' },
+      { name: 'Utbildning för tandvårdsteam' },
+    ]}
+  />
+
+  <PageHeader
+    eyebrow="Tjänst"
+    title={service.h1}
+    lead="Kunskap som stannar i väggarna. Vi utbildar hela tandvårdsteamet — praktiknära, evidensbaserat och anpassat efter er klinik i stället för generiska kursdagar."
+  />
+
+  <section class="mx-auto max-w-content px-5 pt-4 pb-14 sm:px-8">
+    <div class="reveal max-w-3xl space-y-5 leading-relaxed">
+      <h2 class="text-2xl font-semibold sm:text-3xl">Utbildning som utgår från er vardag</h2>
+      <p>
+        Mycket fortbildning inom tandvården är generisk: samma föreläsning oavsett om
+        publiken är en nystartad privatklinik eller en folktandvårdsenhet med tjugo
+        medarbetare. Effekten blir därefter — några intressanta timmar, men lite som
+        förändras på måndagen.
+      </p>
+      <p>
+        Vi gör tvärtom. Varje utbildning börjar med ett samtal om er kliniks utmaningar:
+        Var uppstår missförstånden? Vilka behandlingar remitteras i onödan? Var brister
+        dokumentationen? Sedan bygger vi innehållet kring era verkliga fall och rutiner,
+        så att teamet kan omsätta kunskapen direkt i det kliniska arbetet.
+      </p>
+      <p>
+        Utbildningarna riktar sig till hela teamet — tandläkare, tandhygienister och
+        tandsköterskor — eftersom de största kvalitetsvinsterna sällan sitter hos en enskild
+        yrkesgrupp utan i samspelet mellan dem. Rätt arbetsfördelning frigör dessutom
+        tandläkartid och stärker klinikens ekonomi.
+      </p>
+    </div>
+
+    <div class="reveal mt-12 max-w-3xl rounded-3xl bg-porslin/70 p-7 sm:p-9">
+      <h2 class="text-2xl font-semibold">Det här får din klinik</h2>
+      <ul class="mt-5 grid gap-3.5 sm:grid-cols-2">
+        {benefits.map((benefit) => (
+          <li class="flex items-start gap-2.5 leading-snug">
+            <Icon name="check" size={19} class="mt-0.5 shrink-0 text-koppar-dark" />
+            {benefit}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="reveal mt-12 max-w-3xl space-y-5 leading-relaxed">
+      <h2 class="text-2xl font-semibold sm:text-3xl">Format som passar kliniken</h2>
+      <p>
+        Välj det format som passar er verksamhet: en inspirationsföreläsning på klinikmötet,
+        en workshop där teamet arbetar med egna fall, eller en utbildningsserie som löper
+        över terminen med uppgifter mellan träffarna. Vill ni gå djupare i en enskild
+        medarbetares utveckling
+        passar <a href="/tjanster/handledning-mentorskap/" class="font-medium text-koppar-dark underline underline-offset-4 hover:text-petrol">handledning och mentorskap</a> bättre,
+        och vill ni koppla utbildningen till ett bredare förändringsarbete kombineras
+        den ofta med <a href="/tjanster/klinikutveckling/" class="font-medium text-koppar-dark underline underline-offset-4 hover:text-petrol">klinikutveckling</a>.
+      </p>
+    </div>
+  </section>
+
+  <Faq heading="Frågor om utbildning" items={faqItems} />
+
+  <RelatedServices slugs={service.related} />
+
+  <CtaSection
+    heading="Vill ni lyfta teamets kompetens?"
+    text="Berätta vilket område ni vill utveckla så föreslår vi ett utbildningsupplägg med innehåll, format och pris — kostnadsfritt."
+  />
+</BaseLayout>

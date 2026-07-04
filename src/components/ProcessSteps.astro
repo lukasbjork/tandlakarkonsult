@@ -1,0 +1,53 @@
+---
+/**
+ * "Så går det till" — tre steg med överdimensionerade Fraunces-siffror i
+ * koppar och en tunn båglinje som binder ihop stegen på desktop.
+ */
+const steps = [
+  {
+    title: 'Kontakt',
+    text: 'Ring eller skicka en förfrågan. Vi bokar ett kostnadsfritt samtal och lyssnar in klinikens situation och behov.',
+  },
+  {
+    title: 'Behovsanalys och offert',
+    text: 'Ni får en konkret plan med upplägg, tidsram och fast pris — tydligt och utan dolda kostnader.',
+  },
+  {
+    title: 'Uppdraget startar',
+    text: 'Vi sätter igång på avtalad dag, kliver in i era rutiner och journalsystem och levererar från första patienten.',
+  },
+];
+---
+
+<section class="bg-porslin" aria-labelledby="process-rubrik">
+  <div class="mx-auto max-w-content px-5 py-16 sm:px-8 md:py-24">
+    <p class="reveal text-xs font-semibold tracking-[0.16em] text-koppar-dark uppercase">Så går det till</p>
+    <h2 id="process-rubrik" class="reveal mt-3 max-w-xl text-3xl font-semibold sm:text-4xl">
+      Från första samtal till full förstärkning — i tre steg
+    </h2>
+
+    <div class="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+      <!-- Förbindande båge på desktop -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 1000 60"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-4 right-0 left-0 hidden h-14 w-full md:block"
+      >
+        <path d="M60 52C320 8 680 8 940 52" stroke="#0f3d46" stroke-opacity="0.15" stroke-width="1.5" stroke-dasharray="1 7" stroke-linecap="round" />
+      </svg>
+
+      {steps.map((step, i) => (
+        <div class="reveal relative" style={`--reveal-delay: ${i * 0.12}s`}>
+          <span aria-hidden="true" class="font-display text-7xl leading-none font-semibold text-koppar/85">
+            {i + 1}
+          </span>
+          <h3 class="mt-4 font-display text-xl font-semibold">{step.title}</h3>
+          <p class="mt-2.5 max-w-sm leading-relaxed text-dis">{step.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

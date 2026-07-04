@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ArcDivider from '../components/ArcDivider.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import TrustSignals from '../components/TrustSignals.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { SITE } from '../data/site';
+import { SERVICES } from '../data/services';
+
+const title = 'Tandläkarkonsult – erfaren tandläkare för din klinik';
+const description =
+  'Tandläkarkonsult för bemanning, klinikutveckling, handledning och utbildning. Förstärk din klinik med erfaren tandläkare – boka kostnadsfri konsultation.';
+
+const faqItems = [
+  {
+    q: 'Vad gör en tandläkarkonsult?',
+    a: 'En tandläkarkonsult är en legitimerad tandläkare som anlitas av kliniker för avgränsade uppdrag i stället för en fast anställning. Det kan handla om att bemanna kliniken vid vakanser och vikariat, utveckla verksamheten, handleda kollegor eller utbilda teamet. Kliniken får senior kompetens exakt när den behövs.',
+  },
+  {
+    q: 'Vilka anlitar er?',
+    a: 'Våra uppdragsgivare är folktandvården, privata tandvårdskliniker och tandvårdskedjor i hela Sverige. Vanliga beställare är klinikchefer och verksamhetschefer som behöver täcka en vakans, lyfta klinikens resultat eller stötta nya medarbetare.',
+  },
+  {
+    q: 'Hur snabbt kan ett uppdrag starta?',
+    a: 'Ofta inom en till två veckor från första kontakt, och vid akuta bemanningsbehov ibland snabbare. Efter ett kort behovssamtal får du en offert, och så snart avtalet är på plats bokar vi startdatum.',
+  },
+  {
+    q: 'Tar ni även kortare vikariat?',
+    a: 'Ja. Vi tar allt från enstaka dagar och semesterveckor till föräldraledighetsvikariat och längre förordnanden. Även korta insatser genomförs med full journalföring och ordentlig överlämning.',
+  },
+  {
+    q: 'Vad kostar det?',
+    a: 'Priset beror på uppdragets typ, omfattning och längd. Efter en kostnadsfri behovsanalys får du alltid en tydlig offert med fast tim- eller projektpris — inga dolda kostnader. Längre uppdrag ger normalt bättre pris.',
+  },
+  {
+    q: 'Arbetar ni i hela Sverige?',
+    a: `Ja. Verksamheten utgår från ${SITE.city} men vi tar bemannings- och konsultuppdrag i hela landet. Rådgivning, handledning och utbildning kan dessutom delvis genomföras digitalt.`,
+  },
+];
+
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE.url}/#verksamhet`,
+  name: SITE.name,
+  description:
+    'Legitimerad tandläkare som erbjuder konsulttjänster till tandvårdskliniker: bemanning och uthyrning av tandläkare, klinikutveckling, handledning och utbildning.',
+  url: `${SITE.url}/`,
+  telephone: SITE.phone,
+  email: SITE.email,
+  image: `${SITE.url}/og/og-default.png`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE.city,
+    addressCountry: 'SE',
+  },
+  areaServed: { '@type': 'Country', name: 'Sverige' },
+  knowsAbout: [
+    'Bemanning av tandläkare',
+    'Klinikutveckling inom tandvård',
+    'Handledning av tandläkare',
+    'Utbildning för tandvårdsteam',
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={[businessSchema]}>
+  <Hero />
+
+  <ArcDivider />
+
+  <!-- Tjänster -->
+  <section class="mx-auto max-w-content px-5 py-14 sm:px-8 md:py-20" aria-labelledby="tjanster-rubrik">
+    <p class="reveal text-xs font-semibold tracking-[0.16em] text-koppar-dark uppercase">Tjänster</p>
+    <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+      <h2 id="tjanster-rubrik" class="reveal max-w-xl text-3xl font-semibold sm:text-4xl">
+        Fyra sätt att stärka din klinik
+      </h2>
+      <a href="/tjanster/" class="reveal font-semibold text-koppar-dark underline-offset-4 hover:underline">
+        Se alla tjänster →
+      </a>
+    </div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {SERVICES.map((service, i) => (
+        <ServiceCard service={service} delay={`${i * 0.1}s`} />
+      ))}
+    </div>
+  </section>
+
+  <ProcessSteps />
+
+  <TrustSignals />
+
+  <Testimonials />
+
+  <ArcDivider flip />
+
+  <Faq
+    items={faqItems}
+    lead="Svar på det klinikchefer oftast undrar innan de anlitar en tandläkarkonsult. Hittar du inte din fråga? Hör av dig så svarar vi inom en arbetsdag."
+  />
+
+  <CtaSection />
+</BaseLayout>

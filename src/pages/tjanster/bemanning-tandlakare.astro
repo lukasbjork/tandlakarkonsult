@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedServices from '../../components/RelatedServices.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { getService } from '../../data/services';
+
+const service = getService('bemanning-tandlakare');
+
+const benefits = [
+  'Start ofta inom en till två veckor — även med kort varsel',
+  'Legitimerad tandläkare med bred klinisk erfarenhet',
+  'Full journalföring och dokumentation enligt era rutiner',
+  'Vana vid de vanliga journalsystemen i svensk tandvård',
+  'Intäkterna fortsätter — inga inställda patienttider',
+  'Ordentlig överlämning när uppdraget avslutas',
+];
+
+const faqItems = [
+  {
+    q: 'Hur långa bemanningsuppdrag tar ni?',
+    a: 'Allt från enstaka dagar och semesterveckor till föräldraledighetsvikariat och förordnanden på ett år eller mer. Kortare vikariat och längre uppdrag genomförs med samma noggrannhet.',
+  },
+  {
+    q: 'Vilka journalsystem behärskar ni?',
+    a: 'Vi har arbetat i de system som dominerar svensk tandvård och sätter oss snabbt in i klinikens specifika miljö. Behövs en kort introduktion löser vi den före första patientdagen.',
+  },
+  {
+    q: 'Vad ingår i priset vid uthyrning av tandläkare?',
+    a: 'Offerten omfattar allt: arvode, försäkringar och administration. Ni betalar bara för avtalad tid — inga rekryteringsavgifter, inga dolda påslag och ingen kostnad om behovet upphör enligt avtalets villkor.',
+  },
+  {
+    q: 'Kan ni ta akuta vikariat?',
+    a: 'Ofta, ja. Hör av dig direkt när behovet uppstår, så får du besked samma dag om vi kan lösa situationen och hur snabbt vi kan vara på plats.',
+  },
+];
+---
+
+<BaseLayout title={service.metaTitle} description={service.metaDescription}>
+  <Breadcrumbs
+    items={[
+      { name: 'Hem', href: '/' },
+      { name: 'Tjänster', href: '/tjanster/' },
+      { name: 'Bemanning av tandläkare' },
+    ]}
+  />
+
+  <PageHeader
+    eyebrow="Tjänst"
+    title={service.h1}
+    lead="När kliniken står utan tandläkare räknas varje vecka. Hyr en erfaren, legitimerad tandläkare — från enstaka dagar till längre förordnanden — och håll både patientvård och intäkter igång."
+  />
+
+  <section class="mx-auto max-w-content px-5 pt-4 pb-14 sm:px-8">
+    <div class="reveal max-w-3xl space-y-5 leading-relaxed">
+      <h2 class="text-2xl font-semibold sm:text-3xl">Hyra tandläkare — utan månader av rekrytering</h2>
+      <p>
+        En vakans på kliniken kostar mer än de flesta räknar med: inställda patienttider,
+        växande köer, pressade kollegor och intäkter som uteblir. Att rekrytera en ny
+        tandläkare tar i regel tre till sex månader — om rätt kandidat överhuvudtaget finns
+        i närområdet. Med bemanning via Tandläkar Konsult överbryggar du gapet direkt.
+      </p>
+      <p>
+        Som vikarierande tandläkare kliver vi in i klinikens befintliga rutiner, arbetar i
+        ert journalsystem och tar fullt kliniskt ansvar från första patienten. Ni slipper
+        improviserade lösningar där övrig personal får täcka upp, och patienterna möter en
+        trygg och erfaren behandlare i stället för en stängd dörr.
+      </p>
+      <p>
+        Vi tar uppdrag hos folktandvård, privata kliniker och kedjor i hela Sverige — som
+        hyrtandläkare vid sjukskrivningar, föräldraledigheter, semestrar och vakanser, eller
+        som extra resurs när patienttrycket är högt och kön behöver betas av.
+      </p>
+    </div>
+
+    <div class="reveal mt-12 max-w-3xl rounded-3xl bg-porslin/70 p-7 sm:p-9">
+      <h2 class="text-2xl font-semibold">Det här får din klinik</h2>
+      <ul class="mt-5 grid gap-3.5 sm:grid-cols-2">
+        {benefits.map((benefit) => (
+          <li class="flex items-start gap-2.5 leading-snug">
+            <Icon name="check" size={19} class="mt-0.5 shrink-0 text-koppar-dark" />
+            {benefit}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="reveal mt-12 max-w-3xl space-y-5 leading-relaxed">
+      <h2 class="text-2xl font-semibold sm:text-3xl">Så fungerar ett bemanningsuppdrag</h2>
+      <p>
+        Efter ett kort behovssamtal får du en offert med tydligt pris och föreslagen
+        startdag. Vi går igenom klinikens patientunderlag, rutiner och system innan
+        uppdraget börjar, så att första dagen ägnas åt patienter — inte åt administration.
+        Under uppdraget stämmer vi av löpande med klinikchefen, och när det avslutas lämnar
+        vi över journaler, pågående behandlingar och rekommendationer på ett strukturerat
+        sätt. Många kliniker väljer att kombinera bemanningen
+        med <a href="/tjanster/klinikutveckling/" class="font-medium text-koppar-dark underline underline-offset-4 hover:text-petrol">klinikutveckling</a> eller <a href="/tjanster/handledning-mentorskap/" class="font-medium text-koppar-dark underline underline-offset-4 hover:text-petrol">handledning</a> —
+        insikterna från kliniskt arbete i er vardag är ett utmärkt underlag för att
+        utveckla verksamheten.
+      </p>
+    </div>
+  </section>
+
+  <Faq heading="Frågor om bemanning" items={faqItems} />
+
+  <RelatedServices slugs={service.related} />
+
+  <CtaSection
+    heading="Behöver kliniken en tandläkare?"
+    text="Berätta om ert bemanningsbehov så återkommer vi inom en arbetsdag — vid akuta situationer ofta samma dag."
+  />
+</BaseLayout>
